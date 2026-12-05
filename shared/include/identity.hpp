@@ -119,16 +119,21 @@ inline bool generateIdentity(
 
         X509_set_pubkey(cert, key);
 
-        X509_NAME *subject = X509_get_subject_name(cert);
+        // Build the name ourselves: OpenSSL 4 returns the certificate's own
+        // subject as const, so it can no longer be edited in place.
+        X509_NAME *subject = X509_NAME_new();
         std::string commonName = name.empty() ? "PeerPayload device" : name;
 
-        X509_NAME_add_entry_by_txt(
-            subject, "CN", MBSTRING_UTF8,
-            reinterpret_cast<const unsigned char *>(commonName.c_str()), -1, -1, 0);
-        X509_set_issuer_name(cert, subject);
+        ok = subject &&
+             X509_NAME_add_entry_by_txt(
+                 subject, "CN", MBSTRING_UTF8,
+                 reinterpret_cast<const unsigned char *>(commonName.c_str()), -1, -1, 0) &&
+             X509_set_subject_name(cert, subject) &&
+             X509_set_issuer_name(cert, subject); // self-signed: issuer == subject
+        X509_NAME_free(subject);
 
         // Ed25519 signs without a separate digest.
-        ok = X509_sign(cert, key, nullptr) > 0;
+        ok = ok && X509_sign(cert, key, nullptr) > 0;
 
         if (!ok)
             error = "certificate signing failed: " + tlsErrorText();
@@ -175,10 +180,23 @@ inline std::string certificateFileSha256(const std::filesystem::path &certPath, 
 
     if (commonName)
     {
-        char buf[256] = {};
+        commonName->clear();
 
-        X509_NAME_get_text_by_NID(X509_get_subject_name(cert), NID_commonName, buf, sizeof(buf));
-        *commonName = buf;
+        // auto: these are const under OpenSSL 4 and non-const under 1.1.
+        auto subject = X509_get_subject_name(cert);
+        int index = X509_NAME_get_index_by_NID(subject, NID_commonName, -1);
+
+        if (index >= 0)
+        {
+            auto entry = X509_NAME_get_entry(subject, index);
+            unsigned char *utf8 = nullptr;
+            int len = ASN1_STRING_to_UTF8(&utf8, X509_NAME_ENTRY_get_data(entry));
+
+            if (len > 0)
+                commonName->assign(reinterpret_cast<char *>(utf8), len);
+
+            OPENSSL_free(utf8);
+        }
     }
 
     std::string fingerprint = certificateSha256(cert);

@@ -145,16 +145,20 @@ inline bool generateEphemeralCertificate(X509 **outCert, EVP_PKEY **outKey, std:
 
     X509_set_pubkey(cert, pkey);
 
-    X509_NAME *name = X509_get_subject_name(cert);
+    // Build the name ourselves: OpenSSL 4 returns the certificate's own
+    // subject as const, so it can no longer be edited in place.
+    X509_NAME *name = X509_NAME_new();
 
-    X509_NAME_add_entry_by_txt(
-        name, "CN", MBSTRING_ASC,
-        reinterpret_cast<const unsigned char *>("data-transfer-sys (ephemeral)"),
-        -1, -1, 0);
+    bool named = name &&
+                 X509_NAME_add_entry_by_txt(
+                     name, "CN", MBSTRING_ASC,
+                     reinterpret_cast<const unsigned char *>("data-transfer-sys (ephemeral)"),
+                     -1, -1, 0) &&
+                 X509_set_subject_name(cert, name) &&
+                 X509_set_issuer_name(cert, name); // self-signed: issuer == subject
+    X509_NAME_free(name);
 
-    X509_set_issuer_name(cert, name); // self-signed: issuer == subject
-
-    if (!X509_sign(cert, pkey, EVP_sha256()))
+    if (!named || !X509_sign(cert, pkey, EVP_sha256()))
     {
         error = tlsErrorText();
         X509_free(cert);
