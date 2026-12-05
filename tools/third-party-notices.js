@@ -22,16 +22,23 @@ const out = path.join(repo, "legal", "THIRD_PARTY_NOTICES.md");
 
 const LICENSE_FILE = /^(licen[cs]e|copying)(\.(md|txt|markdown))?$/i;
 
+// Build tools whose output ships even though the package itself doesn't:
+// Tailwind writes its own CSS (preflight, utilities) into the app's bundle.
+const BUILD_OUTPUT_SHIPS = new Set(["tailwindcss"]);
+
 function npmComponents(appDir) {
   const lock = JSON.parse(fs.readFileSync(path.join(repo, appDir, "package-lock.json"), "utf8"));
   const found = new Map();
 
   for (const [key, entry] of Object.entries(lock.packages)) {
     // "" is the app itself; links are this repository's own packages.
-    if (!key || entry.dev || entry.link || !key.includes("node_modules/"))
+    if (!key || entry.link || !key.includes("node_modules/"))
       continue;
 
     const name = key.slice(key.lastIndexOf("node_modules/") + "node_modules/".length);
+
+    if (entry.dev && !BUILD_OUTPUT_SHIPS.has(name))
+      continue;
     const dir = path.join(repo, appDir, key);
 
     // Builds for other systems (macOS, Linux, ARM...) are in the lockfile
