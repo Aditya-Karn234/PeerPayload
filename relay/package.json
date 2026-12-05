@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "peerpayload-protocol": "file:../protocol",
-    "ws": "^8.18.0"
+    "ws": "^8.23.1"
   }
 }
