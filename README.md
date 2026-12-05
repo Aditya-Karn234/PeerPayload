@@ -30,6 +30,14 @@ On Linux: `chmod +x` the AppImage, then run it. If it doesn't start, install
 FUSE 2 (`sudo apt install libfuse2t64` on Ubuntu 24.04+, `libfuse2` on
 22.04) or run it with `--appimage-extract-and-run`.
 
+On Windows you can also install it with [Scoop](https://scoop.sh), no admin
+rights needed, and update it with `scoop update`:
+
+```powershell
+scoop bucket add peerpayload https://github.com/Aditya-Karn234/scoop-peerpayload
+scoop install peerpayload/peerpayload-connect
+```
+
 On Android you can also install it with [Obtainium](https://obtainium.imranr.dev/),
 which takes new versions straight from this repository's releases:
 

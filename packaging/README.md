@@ -11,13 +11,16 @@ installer. The app keeps its data in the same place as with the regular
 installer. Uninstalling removes the `peerpayload://`
 registration only if it points at the Scoop copy.
 
-- Try it: `scoop install packaging/scoop/peerpayload-connect.json`
-- Publish: open a pull request adding the file as
-  `bucket/peerpayload-connect.json` to
-  [ScoopInstaller/Extras](https://github.com/ScoopInstaller/Extras)
-  (read its contributing guide first).
-- Updates: `checkver`/`autoupdate` read the latest `connect-v*` release and
-  its `SHA256SUMS.txt`, so the Extras bot raises the version by itself.
+- Published in our own bucket,
+  [Aditya-Karn234/scoop-peerpayload](https://github.com/Aditya-Karn234/scoop-peerpayload)
+  (`bucket/peerpayload-connect.json` there). Its daily Excavator workflow
+  uses `checkver`/`autoupdate` (latest `connect-v*` release and its
+  `SHA256SUMS.txt`) to raise the version by itself; the copy here is the
+  source to edit for anything else, then copy it over.
+- Try a local edit: `scoop install packaging/scoop/peerpayload-connect.json`
+- [ScoopInstaller/Extras](https://github.com/ScoopInstaller/Extras) wants a
+  maintainer-approved Package Request first, and at least 100 stars and/or
+  50 forks (2026-12: 23 stars). Submit there once that's met.
 
 ## AUR (Arch Linux): `aur/PKGBUILD`, `aur/.SRCINFO`
 
