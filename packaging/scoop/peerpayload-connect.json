@@ -1,13 +1,13 @@
 {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Send files between your devices directly. Encrypted end to end, no account.",
     "homepage": "https://aditya-karn234.github.io/PeerPayload/",
     "license": "Apache-2.0",
     "notes": "Pairing links (peerpayload://) start working after the first launch.",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Aditya-Karn234/PeerPayload/releases/download/connect-v0.3.0/PeerPayload-Connect-0.3.0-windows-x64-setup.exe#/dl.7z",
-            "hash": "a22eb9a645926327db18a7b4e66bfe1be441b527b43df8895f3a152e46a43721"
+            "url": "https://github.com/Aditya-Karn234/PeerPayload/releases/download/connect-v0.3.1/PeerPayload-Connect-0.3.1-windows-x64-setup.exe#/dl.7z",
+            "hash": "c491d3e67270c8bb5d338f0bc9eb662e2965f123828e23ca13c1d58b67f03cf3"
         }
     },
     "installer": {

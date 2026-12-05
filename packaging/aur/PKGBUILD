@@ -3,7 +3,7 @@
 pkgname=peerpayload-connect-bin
 _pkgname=peerpayload-connect
 _bin=peerpayload-connect-desktop
-pkgver=0.3.0
+pkgver=0.3.1
 pkgrel=1
 pkgdesc="Send files between your devices directly. Encrypted end to end, no account."
 arch=('x86_64')
@@ -15,7 +15,7 @@ conflicts=("$_pkgname")
 options=('!strip' '!debug')
 source=("$_pkgname-$pkgver.AppImage::https://github.com/Aditya-Karn234/PeerPayload/releases/download/connect-v$pkgver/PeerPayload-Connect-$pkgver-linux-$CARCH.AppImage")
 noextract=("$_pkgname-$pkgver.AppImage")
-sha256sums=('7fe36ef7391bab7b1ac01719439e5544b81b27920528d88777705c78e37f3a36')
+sha256sums=('8abac022aca54941fec9f013bde5e4ff778c4d750319ec0c7887b78c87a7e58a')
 
 prepare() {
   rm -rf squashfs-root
