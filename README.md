@@ -26,6 +26,11 @@ built by GitHub from the tagged source, with checksums and a build
 attestation; the release page shows how to check them. Enterprise is
 distributed to the organisation using it, not here.
 
+**Keep the app open on both devices** while you pair or send. Connect's
+servers run on a free host that restarts when idle, so a pairing reply or
+file offer waiting for a device that's closed can be lost. If nothing
+arrives, open the app on both devices and send again.
+
 On Linux: `chmod +x` the AppImage, then run it. If it doesn't start, install
 FUSE 2 (`sudo apt install libfuse2t64` on Ubuntu 24.04+, `libfuse2` on
 22.04) or run it with `--appimage-extract-and-run`.

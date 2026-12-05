@@ -77,7 +77,10 @@ are the app's defaults; either can be changed in Settings:
 
 On the free plan they sleep after 15 minutes idle (about a minute to
 wake), and the mailbox keeps undelivered messages in memory only, so a
-restart drops them.
+restart drops them. In practice: keep the app open on both devices while
+you pair or send (on desktop, running in the tray is enough). A pairing
+reply or file offer sent to a device that's closed can be lost; if nothing
+arrives, open the app on both devices and send again.
 
 ## Speed
 
