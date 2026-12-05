@@ -22,12 +22,34 @@ const out = path.join(repo, "legal", "THIRD_PARTY_NOTICES.md");
 
 const LICENSE_FILE = /^(licen[cs]e|copying)(\.(md|txt|markdown))?$/i;
 
-// Build tools whose output ships even though the package itself doesn't:
-// Tailwind writes its own CSS (preflight, utilities) into the app's bundle.
-const BUILD_OUTPUT_SHIPS = new Set(["tailwindcss"]);
+// devDependencies whose code ships anyway, inside the bundle Vite builds
+// (the renderer), with everything they depend on. Tailwind writes its own
+// CSS (preflight, utilities) into it.
+const BUNDLED = [
+  "tailwindcss",
+  "react",
+  "react-dom",
+  "lucide-react",
+  "@fontsource-variable/inter",
+  "@fontsource/jetbrains-mono",
+];
+
+function bundledNames(lock) {
+  const names = new Set();
+  const visit = (name) => {
+    const entry = lock.packages[`node_modules/${name}`];
+    if (!entry || names.has(name))
+      return;
+    names.add(name);
+    Object.keys(entry.dependencies || {}).forEach(visit);
+  };
+  BUNDLED.forEach(visit);
+  return names;
+}
 
 function npmComponents(appDir) {
   const lock = JSON.parse(fs.readFileSync(path.join(repo, appDir, "package-lock.json"), "utf8"));
+  const bundled = bundledNames(lock);
   const found = new Map();
 
   for (const [key, entry] of Object.entries(lock.packages)) {
@@ -37,7 +59,7 @@ function npmComponents(appDir) {
 
     const name = key.slice(key.lastIndexOf("node_modules/") + "node_modules/".length);
 
-    if (entry.dev && !BUILD_OUTPUT_SHIPS.has(name))
+    if (entry.dev && !bundled.has(name))
       continue;
     const dir = path.join(repo, appDir, key);
 
@@ -152,8 +174,17 @@ let android;
 if (treeArg >= 0) {
   android = table(androidComponents(args[treeArg + 1]));
 } else if (fs.existsSync(out)) {
-  const m = fs.readFileSync(out, "utf8").match(/## PeerPayload Connect for Android\n\n[\s\S]*?\n\n(\|[\s\S]*?)\n\n/);
-  android = m ? m[1] : "(not generated: pass --android-deps)";
+  // A Windows checkout can have CRLF line endings: match on LF.
+  const existing = fs.readFileSync(out, "utf8").replace(/\r\n/g, "\n");
+  const m = existing.match(/## PeerPayload Connect for Android\n\n[\s\S]*?\n\n(\|[\s\S]*?)\n\n/);
+
+  // Never quietly replace the list with a placeholder.
+  if (!m) {
+    console.error(`couldn't find the Android table in ${path.relative(repo, out)}: pass --android-deps`);
+    process.exit(1);
+  }
+
+  android = m[1];
 } else {
   android = "(not generated: pass --android-deps)";
 }
