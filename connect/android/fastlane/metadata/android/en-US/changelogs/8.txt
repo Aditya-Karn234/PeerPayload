@@ -1,0 +1,1 @@
+Fixes text being cut off on phones with larger system fonts. The APK no longer contains Google's encrypted dependency metadata block.
