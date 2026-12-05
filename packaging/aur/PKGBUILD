@@ -1,0 +1,53 @@
+# Maintainer: Aditya Karn <adityakarn2810 at gmail dot com>
+
+pkgname=peerpayload-connect-bin
+_pkgname=peerpayload-connect
+_bin=peerpayload-connect-desktop
+pkgver=0.3.0
+pkgrel=1
+pkgdesc="Send files between your devices directly. Encrypted end to end, no account."
+arch=('x86_64')
+url="https://aditya-karn234.github.io/PeerPayload/"
+license=('Apache-2.0')
+depends=('gtk3' 'nss' 'alsa-lib')
+provides=("$_pkgname")
+conflicts=("$_pkgname")
+options=('!strip' '!debug')
+source=("$_pkgname-$pkgver.AppImage::https://github.com/Aditya-Karn234/PeerPayload/releases/download/connect-v$pkgver/PeerPayload-Connect-$pkgver-linux-$CARCH.AppImage")
+noextract=("$_pkgname-$pkgver.AppImage")
+sha256sums=('7fe36ef7391bab7b1ac01719439e5544b81b27920528d88777705c78e37f3a36')
+
+prepare() {
+  rm -rf squashfs-root
+  chmod +x "$_pkgname-$pkgver.AppImage"
+  ./"$_pkgname-$pkgver.AppImage" --appimage-extract >/dev/null
+
+  # Installed under /opt with a setuid chrome-sandbox, so no --no-sandbox.
+  sed -i -E \
+    -e "s|^Exec=.*|Exec=/usr/bin/$_pkgname %U|" \
+    -e "s|^Icon=.*|Icon=$_pkgname|" \
+    -e "/^X-AppImage-/d" \
+    "squashfs-root/$_bin.desktop"
+}
+
+package() {
+  cd squashfs-root
+
+  install -Dm644 "$_bin.desktop" "$pkgdir/usr/share/applications/$_pkgname.desktop"
+  install -Dm644 "usr/share/icons/hicolor/512x512/apps/$_bin.png" \
+    "$pkgdir/usr/share/icons/hicolor/512x512/apps/$_pkgname.png"
+  install -Dm644 resources/legal/NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+
+  install -d "$pkgdir/opt/$_pkgname"
+  cp -a . "$pkgdir/opt/$_pkgname/"
+
+  # AppImage-only files stay behind (removed from the copy, so package()
+  # can run again, e.g. makepkg -R).
+  rm -rf "$pkgdir/opt/$_pkgname"/{AppRun,.DirIcon,usr,"$_bin.desktop","$_bin.png"}
+
+  chmod -R u+rwX,go+rX,go-w "$pkgdir/opt/$_pkgname"
+  chmod 4755 "$pkgdir/opt/$_pkgname/chrome-sandbox"
+
+  install -d "$pkgdir/usr/bin"
+  ln -s "/opt/$_pkgname/$_bin" "$pkgdir/usr/bin/$_pkgname"
+}

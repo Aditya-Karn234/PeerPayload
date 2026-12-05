@@ -1,0 +1,19 @@
+pkgbase = peerpayload-connect-bin
+	pkgdesc = Send files between your devices directly. Encrypted end to end, no account.
+	pkgver = 0.3.0
+	pkgrel = 1
+	url = https://aditya-karn234.github.io/PeerPayload/
+	arch = x86_64
+	license = Apache-2.0
+	depends = gtk3
+	depends = nss
+	depends = alsa-lib
+	provides = peerpayload-connect
+	conflicts = peerpayload-connect
+	noextract = peerpayload-connect-0.3.0.AppImage
+	options = !strip
+	options = !debug
+	source = peerpayload-connect-0.3.0.AppImage::https://github.com/Aditya-Karn234/PeerPayload/releases/download/connect-v0.3.0/PeerPayload-Connect-0.3.0-linux-x86_64.AppImage
+	sha256sums = 7fe36ef7391bab7b1ac01719439e5544b81b27920528d88777705c78e37f3a36
+
+pkgname = peerpayload-connect-bin
