@@ -8,6 +8,10 @@
 # published by hand (docs/DECISIONS.md D21). Connect only (D15); one
 # version across Android, Windows and Linux (D20).
 #
+# Dry run: Actions > release > "Run workflow" builds and tests all three
+# platforms from a branch without a tag. It skips the version check and
+# never creates a release; the files are left as workflow artifacts.
+#
 # Secrets (Settings > Secrets and variables > Actions), see docs/RELEASING.md:
 #   CONNECT_ANDROID_KEYSTORE_B64     the release keystore (.jks), base64
 #   CONNECT_ANDROID_PROPERTIES_B64   its keystore.properties, base64
@@ -16,6 +20,7 @@ name: release
 on:
   push:
     tags: ["connect-v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -34,8 +39,13 @@ jobs:
       - uses: actions/checkout@v4
       - id: v
         run: |
-          tag="${GITHUB_REF_NAME#connect-v}"
           desktop=$(node -p "require('./connect/desktop/package.json').version")
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then
+            echo "dry run from $GITHUB_REF_NAME: version check skipped, no release"
+            echo "version=$desktop" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tag="${GITHUB_REF_NAME#connect-v}"
           android=$(grep -oP 'versionName = "\K[^"]+' connect/android/app/build.gradle.kts)
           echo "tag $tag, desktop $desktop, android $android"
           if [ "$tag" != "$desktop" ] || [ "$tag" != "$android" ]; then
@@ -205,6 +215,7 @@ jobs:
   release:
     name: draft release
     needs: [version, android, windows, linux]
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-22.04
     permissions:
       contents: write        # create the draft release
