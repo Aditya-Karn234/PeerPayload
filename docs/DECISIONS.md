@@ -474,3 +474,23 @@ the 1.2.1 apps stay in the repository; anyone can deploy their own backend.
 Connect's mailbox and relay are separate services and are not affected
 (Connect never used the Enterprise relay).
 
+
+### D29. Runtime alerts fixed; build-time `tar` alerts dismissed (2026-12-05)
+
+53 Dependabot alerts were open. #10 fixed the 17 that have an update:
+
+- **`ws` before 8.23.0**: a peer can run the other side out of memory by
+  flooding it with pings (CVE-2026-140009). This one mattered: Connect's
+  relay and mailbox accept connections from anyone. `ws` is now 8.23.1 in
+  every package. In `desktop/`, `engine.io-client` still pins `ws ~8.21`, so
+  `package.json` has an `overrides` entry pointing it at the root `ws`.
+- `engine.io` in `backend/` (socket.io 4.8.4), and `cross-spawn` 7.1.2 and
+  `tar` 7.5.24 in both desktop apps.
+
+The other 36 (`tar` before 8, `glob`, `minimatch`, in `desktop/` and
+`connect/desktop/`) come from electron-builder. Even its latest version
+(26.18) requires `tar ^7`. They only run on build machines, unpacking
+Electron and Node downloads from trusted sources; the apps people install do
+not contain them. Forcing `tar` 8 under electron-builder could break
+installer builds, so they were dismissed on GitHub as "tolerable risk".
+When electron-builder moves to `tar` 8, update it in both desktop apps.
