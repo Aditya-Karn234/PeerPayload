@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "trackingSince": "2026-11-11",
   "note": "Downloads of release files from GitHub, not users or installs. Counts include test and bot downloads. Recent-window numbers are only as old as the tracking.",
-  "total": 451,
+  "total": 465,
   "platforms": {
     "Android": {
-      "total": 182,
-      "last7Days": 18,
-      "last30Days": 182,
+      "total": 188,
+      "last7Days": 22,
+      "last30Days": 188,
       "daily": [
         {
           "date": "2026-11-11",
@@ -108,13 +108,17 @@
         {
           "date": "2026-12-06",
           "total": 182
+        },
+        {
+          "date": "2026-12-07",
+          "total": 188
         }
       ]
     },
     "Windows": {
-      "total": 201,
-      "last7Days": 26,
-      "last30Days": 201,
+      "total": 205,
+      "last7Days": 29,
+      "last30Days": 205,
       "daily": [
         {
           "date": "2026-11-11",
@@ -215,13 +219,17 @@
         {
           "date": "2026-12-06",
           "total": 201
+        },
+        {
+          "date": "2026-12-07",
+          "total": 205
         }
       ]
     },
     "Linux": {
-      "total": 68,
-      "last7Days": 12,
-      "last30Days": 68,
+      "total": 72,
+      "last7Days": 15,
+      "last30Days": 72,
       "daily": [
         {
           "date": "2026-11-11",
@@ -322,6 +330,10 @@
         {
           "date": "2026-12-06",
           "total": 68
+        },
+        {
+          "date": "2026-12-07",
+          "total": 72
         }
       ]
     }
