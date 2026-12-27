@@ -1,14 +1,14 @@
 # PeerPayload Connect downloads
 
-Updated 2026-12-26, tracked daily since 2026-11-11 by
+Updated 2026-12-27, tracked daily since 2026-11-11 by
 `.github/workflows/download-stats.yml` on the `main` branch.
 
 | Platform | Total | Last 7 days | Last 30 days |
 |---|---:|---:|---:|
-| Android | 235 | 17 | 78 |
-| Windows | 309 | 26 | 144 |
-| Linux | 98 | 8 | 44 |
-| **All** | **642** | 51 | 266 |
+| Android | 238 | 15 | 80 |
+| Windows | 312 | 24 | 145 |
+| Linux | 100 | 10 | 45 |
+| **All** | **650** | 49 | 270 |
 
 Downloads of release files from GitHub, not users or installs. Counts include test and bot downloads. Recent-window numbers are only as old as the tracking. Last-7 and last-30-day figures cover only the days tracked so
 far. Per file and per day: `downloads.csv`; for programs: `summary.json`.
