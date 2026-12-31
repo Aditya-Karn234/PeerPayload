@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — PeerPayload Connect</title>
+<meta name="description" content="What PeerPayload Connect stores, what its mailbox and relay servers can see, how long they keep it, and how to remove your data.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  /* The same tokens as index.html. */
+  :root {
+    --page: #f4f1e8; --surface: #fbf9f4; --surface-2: #ece8de;
+    --ink: #1a1a1a; --ink-2: #5c5d57; --ink-3: #73746e;
+    --border: #d5d2ca; --accent: #ff6818; --accent-soft: rgb(255 104 24 / 0.11);
+    --sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #151615; --surface: #1d1f1e; --surface-2: #262928;
+      --ink: #f4f1e8; --ink-2: #b3b2aa; --ink-3: #8b8c85;
+      --border: #343737; --accent-soft: rgb(255 104 24 / 0.14);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 var(--sans); }
+  a { color: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  .brand span b { color: var(--accent); }
+  .top nav a { margin-left: 20px; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+  .top nav a:hover { color: var(--ink); }
+  h1 { font-size: clamp(30px, 4.5vw, 42px); line-height: 1.1; letter-spacing: -0.02em; margin: 32px 0 8px; }
+  .meta { color: var(--ink-3); font-size: 14px; margin: 0 0 24px; }
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 40px 0 12px; padding-top: 28px; border-top: 1px solid var(--border); }
+  h3 { font-size: 17px; margin: 24px 0 6px; }
+  p, li { color: var(--ink-2); }
+  ul { padding-left: 22px; }
+  li { margin: 6px 0; }
+  b { color: var(--ink); }
+  code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
+  .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 2px; }
+  .note p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--border); color: var(--ink-2); }
+  th { background: var(--surface-2); color: var(--ink); font-weight: 600; }
+  footer { margin-top: 48px; padding: 28px 0 48px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--border); }
+  footer a { color: var(--ink-2); }
+  @media (max-width: 560px) { .top nav a:not(.home) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.svg" alt=""><span>Peer<b>Payload</b> Connect</span></a>
+    <nav>
+      <a class="home" href="./">Home</a>
+      <a href="https://github.com/Aditya-Karn234/PeerPayload/blob/main/docs/SECURITY_MODEL.md">Security model</a>
+      <a href="https://github.com/Aditya-Karn234/PeerPayload">GitHub</a>
+    </nav>
+  </header>
+
+  <h1>Privacy policy</h1>
+  <p class="meta">PeerPayload Connect for Windows, Linux and Android. Effective 31 December 2026.</p>
+
+  <div class="note"><p><b>In short:</b> there are no accounts, ads, analytics or trackers. Your files go from your device to the other device, encrypted end to end. The two helper servers (the mailbox and the relay) can't read your files or messages, but they do see some metadata: which devices talk to each other, when, how much data, and IP addresses. You can run your own servers instead.</p></div>
+
+  <p>This policy covers the PeerPayload Connect apps and the mailbox and relay servers the project hosts for them. It doesn't cover PeerPayload Enterprise, which an organisation runs on its own servers under its own policies. PeerPayload is open source (Apache License 2.0), so everything described here can be checked in the <a href="https://github.com/Aditya-Karn234/PeerPayload">source code</a>.</p>
+
+  <h2>Who runs it</h2>
+  <p>PeerPayload Connect is developed and its hosted servers are operated by Aditya Karn, an individual developer, not a company. You can reach me through <a href="https://github.com/Aditya-Karn234/PeerPayload/issues">GitHub issues</a>, or <a href="https://github.com/Aditya-Karn234/PeerPayload/security/policy">privately</a> for anything sensitive.</p>
+
+  <h2>What stays on your device</h2>
+  <p>The apps keep these only on your own device. None of it is uploaded to the project or anyone else:</p>
+  <ul>
+    <li><b>Your device identity:</b> a signing key (Ed25519) with its certificate, and an encryption key (X25519), made on first run. The certificate's fingerprint is your device ID. The private keys never leave the device.</li>
+    <li><b>The device name</b> you choose, and your settings (download folder, mailbox and relay addresses).</li>
+    <li><b>Paired devices:</b> for each one, its name, device ID, certificate, public key and mailbox address.</li>
+    <li><b>Open invites:</b> only a hash of each invite's secret, with its expiry.</li>
+    <li><b>Transfer history:</b> the last 200 transfers, with file names, sizes, the other device, times and status.</li>
+    <li><b>Received files</b>, in your downloads folder (desktop) or <code>Downloads/PeerPayload</code> (Android). They aren't encrypted once they arrive.</li>
+  </ul>
+  <p>On Android, backup and device-to-device data transfer are turned off for the app, so your keys aren't copied to cloud backups or a new phone.</p>
+
+  <h2>What you share with other devices</h2>
+  <p>When you pair, your invite link or QR code contains your <b>contact card</b> (device name, device ID, certificate and public key), a one-time secret, your mailbox address and an expiry. Anyone you give it to can see those, and while it's unused and unexpired (24 hours by default) they can use it to pair with you, so share it the way you'd share a one-time password. When a link is opened in a browser, the part after <code>#</code> is never sent to a web server.</p>
+  <p>A device you've paired with knows your card, and during a transfer it sees the file names and sizes, your network addresses and the files themselves.</p>
+
+  <h2>The mailbox</h2>
+  <p>The mailbox passes on small messages between devices (pair requests, transfer offers and replies, at most 32 KiB each), so they can be delivered when the other device isn't online at that moment.</p>
+  <ul>
+    <li><b>It can't read them.</b> Each message is encrypted to the recipient's key and signed by the sender before it leaves the device. File names, sizes and device names are inside the encrypted part.</li>
+    <li><b>What it does see:</b> the sender and recipient device IDs, when each message was sent, its size, and the IP addresses of the devices that connect to it.</li>
+    <li><b>Retention:</b> a message is deleted as soon as the recipient collects it. Messages nobody collects are deleted after 7 days. To stop replays, the mailbox also keeps each message's ID for 7 days. The hosted mailbox keeps all of this in memory only, so a restart erases everything sooner.</li>
+  </ul>
+
+  <h2>The relay</h2>
+  <p>When two devices can't connect to each other directly, both connect out to the relay, which forwards the bytes between them.</p>
+  <ul>
+    <li><b>It can't read your files.</b> The transfer is protected by mutual TLS that runs end to end between the two devices. The relay only ever forwards encrypted data and can't pose as either device.</li>
+    <li><b>What it does see:</b> the two device IDs, their IP addresses, when the transfer happens, how long it takes and how many bytes pass.</li>
+    <li><b>Retention:</b> the relay doesn't store files or keep a record of transfers. Data passes through memory while it's forwarded and nothing is kept once the connection closes.</li>
+  </ul>
+  <p>Direct and reversed transfers don't involve the relay at all: the files go straight between the two devices.</p>
+
+  <h2>Hosting and logs</h2>
+  <p>The hosted mailbox and relay run on <a href="https://render.com">Render</a>, which processes connection data (including IP addresses) to run the services. Render keeps its own platform and request logs under the <a href="https://render.com/privacy">Render privacy policy</a>. The servers' own logs record only startup messages and connection errors, such as a transfer ID with an error message, and no file or message contents.</p>
+  <p>This website is hosted on GitHub Pages. It has no cookies or trackers. It asks GitHub's API for the latest release and download counts, so GitHub sees that request under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>. Downloads come from GitHub Releases, and installing through a store or package manager (winget, Scoop, the AUR and others) is covered by that service's own policy.</p>
+
+  <h2>What isn't collected</h2>
+  <ul>
+    <li>No account, email address, phone number or real name. The device name is whatever you choose.</li>
+    <li>No analytics, telemetry, crash reporting, advertising or tracking. The apps don't check for updates in the background.</li>
+    <li>No push service. On Android, "Stay ready to receive" keeps the app's own connection to the mailbox open instead.</li>
+    <li>Your data isn't sold or shared with anyone except as described above.</li>
+  </ul>
+
+  <h2>Android permissions</h2>
+  <ul>
+    <li><b>Camera:</b> only to scan pairing QR codes, on the device. No pictures are saved or sent.</li>
+    <li><b>Notifications, foreground service, wake lock:</b> to show offers and transfer progress and keep a transfer going while you use other apps.</li>
+    <li><b>Start at boot, ignore battery optimisation:</b> only if you turn on "Stay ready to receive".</li>
+    <li><b>Internet and network state:</b> to reach the other device, the mailbox and the relay.</li>
+  </ul>
+
+  <h2>Your controls</h2>
+  <ul>
+    <li><b>Use your own servers.</b> In Settings, point the app at a mailbox and relay you run yourself (<code>connect/mailbox</code> and <code>relay</code> in the source). The project's servers then see nothing from you.</li>
+    <li><b>Accept or decline.</b> Only paired devices can send you offers, and nothing is received until you accept. The one exception is resuming a transfer you already accepted.</li>
+    <li><b>Remove a transfer from history</b> from its row in the transfer list.</li>
+    <li><b>Remove a paired device</b> from the Devices tab. It can then no longer send you anything. It still has its own copy of your contact card: there is no remote revocation yet.</li>
+    <li><b>Delete everything</b> by uninstalling the app and deleting its data:
+      <ul>
+        <li>Windows: the folder <code>%APPDATA%\peerpayload-connect-desktop</code></li>
+        <li>Linux: the folder <code>~/.config/peerpayload-connect-desktop</code></li>
+        <li>Android: uninstalling removes the app's data (or use Settings › Apps › PeerPayload Connect › Storage › Clear storage).</li>
+      </ul>
+      This deletes your device identity, so other devices will need to pair with you again. Files you've received stay in your downloads folder until you delete them.</li>
+    <li><b>Mailbox data</b> is tied to a device ID, not to you, and expires by itself within 7 days. The project can't link it to a person. If you want something removed sooner, ask through the contact above.</li>
+  </ul>
+
+  <h2>Security limits</h2>
+  <p>The code hasn't had an independent security audit. It doesn't protect against a compromised device or anyone who can read its key files, a paired device you no longer trust (see above), the metadata described on this page (also visible to your network), servers that drop or delay traffic, or files after they've arrived. The <a href="https://github.com/Aditya-Karn234/PeerPayload/blob/main/docs/SECURITY_MODEL.md">security model</a> covers this in detail.</p>
+
+  <h2>Children</h2>
+  <p>PeerPayload Connect isn't directed at children and doesn't knowingly collect anyone's personal information.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, this page is updated and its effective date changed. Every earlier version is kept in the <a href="https://github.com/Aditya-Karn234/PeerPayload/commits/main/site/privacy.html">repository history</a>.</p>
+
+  <footer>
+    <p>PeerPayload Connect is open source under the Apache License 2.0. <a href="./">Home</a> · <a href="https://github.com/Aditya-Karn234/PeerPayload">GitHub</a></p>
+  </footer>
+</div>
+</body>
+</html>
