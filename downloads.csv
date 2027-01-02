@@ -236,3 +236,9 @@ date,tag,asset,platform,downloads
 2027-01-01,connect-v0.3.1,PeerPayload-Connect-0.3.1-android.apk,Android,74
 2027-01-01,connect-v0.3.1,PeerPayload-Connect-0.3.1-linux-x86_64.AppImage,Linux,40
 2027-01-01,connect-v0.3.1,PeerPayload-Connect-0.3.1-windows-x64-setup.exe,Windows,131
+2027-01-02,connect-v0.3.0,PeerPayload-Connect-0.3.0-android.apk,Android,174
+2027-01-02,connect-v0.3.0,PeerPayload-Connect-0.3.0-linux-x86_64.AppImage,Linux,64
+2027-01-02,connect-v0.3.0,PeerPayload-Connect-0.3.0-windows-x64-setup.exe,Windows,251
+2027-01-02,connect-v0.3.1,PeerPayload-Connect-0.3.1-android.apk,Android,78
+2027-01-02,connect-v0.3.1,PeerPayload-Connect-0.3.1-linux-x86_64.AppImage,Linux,46
+2027-01-02,connect-v0.3.1,PeerPayload-Connect-0.3.1-windows-x64-setup.exe,Windows,135
